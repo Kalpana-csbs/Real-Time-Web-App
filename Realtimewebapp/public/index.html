@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Realtime Chat Lounge</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="app">
+    <div class="join-screen" id="joinScreen">
+        <div class="card join-card">
+            <h1><i class="fas fa-comments"></i> Realtime Chat Lounge</h1>
+            <p class="subtitle">Chat, collaborate, and stay in sync in real time.</p>
+
+            <form id="joinForm">
+                <label>
+                    <i class="fas fa-user"></i> Display name
+                    <input type="text" id="usernameInput" placeholder="e.g. Alex" required>
+                </label>
+
+                <label>
+                    <i class="fas fa-door-open"></i> Room
+                    <input type="text" id="roomInput" placeholder="e.g. team-room-1" required>
+                </label>
+
+                <button type="submit" class="primary-btn"><i class="fas fa-sign-in-alt"></i> Join Room</button>
+            </form>
+
+            <p class="hint">
+                <i class="fas fa-info-circle"></i> Tip: The first user ever becomes <strong>Admin</strong> and can delete messages.
+            </p>
+        </div>
+    </div>
+
+    <div class="chat-screen hidden" id="chatScreen">
+        <header class="chat-header">
+            <div>
+                <h2 id="roomTitle"><i class="fas fa-comments"></i> Room</h2>
+                <span id="roleBadge" class="badge">User</span>
+            </div>
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i> <span id="currentUserName"></span>
+            </div>
+        </header>
+
+        <div class="chat-layout">
+            <aside class="sidebar">
+                <h3><i class="fas fa-users"></i> Online</h3>
+                <ul id="userList" class="user-list"></ul>
+            </aside>
+
+            <main class="main-chat">
+                <div id="messages" class="messages"></div>
+
+                <div id="typingIndicator" class="typing-indicator hidden">
+                    Someone is typing...
+                </div>
+
+                <form id="messageForm" class="message-form">
+                    <input
+                        type="text"
+                        id="messageInput"
+                        placeholder="Type a message and hit Enter..."
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="primary-btn"><i class="fas fa-paper-plane"></i> Send</button>
+                </form>
+            </main>
+        </div>
+    </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="client.js"></script>
+</body>
+</html>
